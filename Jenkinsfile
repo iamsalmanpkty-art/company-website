@@ -27,7 +27,7 @@ pipeline {
                 }
                 stage('Docker Image Build') {
                     steps {
-                        sh 'docker build -t $IMAGE_NAME:$BUILD_NUMBER -t$IMAGE_NAME:latest .'
+                        sh 'docker build -t $IMAGE_NAME:$BUILD_NUMBER -t $IMAGE_NAME:latest .'
                     }
                 }
                 stage('Docker Hub Login') {
@@ -77,7 +77,7 @@ pipeline {
                 }
                 stage('Run New Container') {
                     steps {
-                        sh 'docker run -d --name $CONTAINER_NAME --restart unless-stopped -p 9090:80$IMAGE_NAME:latest'
+                        sh 'docker run -d --name $CONTAINER_NAME --restart unless-stopped -p 9090:80 $IMAGE_NAME:latest'
                     }
                 }
                 stage('Verify Deployment') {
